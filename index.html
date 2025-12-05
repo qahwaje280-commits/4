@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار: مظاهر الحضارة اليونانية في الأردن</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #eaeaea;
+            color: #555;
+            font-size: 16px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background-color: #2a5298;
+            color: white;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .question-container {
+            padding: 25px;
+        }
+        
+        .question-box {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-right: 5px solid #2a5298;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .question-box.correct {
+            border-right-color: #2ecc71;
+            background-color: #f0fff4;
+        }
+        
+        .question-box.incorrect {
+            border-right-color: #e74c3c;
+            background-color: #fff5f5;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: #2a5298;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: #a0c1ff;
+        }
+        
+        .option.selected {
+            background-color: #e3f2fd;
+            border-color: #2a5298;
+            font-weight: bold;
+        }
+        
+        .option.correct-answer {
+            background-color: #d4edda;
+            border-color: #2ecc71;
+            color: #155724;
+        }
+        
+        .option.incorrect-answer {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: #eaeaea;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .option.selected .option-letter {
+            background-color: #2a5298;
+            color: white;
+        }
+        
+        .option.correct-answer .option-letter {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .option.incorrect-answer .option-letter {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .feedback {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            animation: fadeIn 0.5s;
+        }
+        
+        .correct-feedback {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .incorrect-feedback {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 20px 0;
+        }
+        
+        .score-text {
+            font-size: 24px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .restart-btn {
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .restart-btn:hover {
+            background-color: #1e3c72;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .question-container {
+                padding: 15px;
+            }
+            
+            .question-text {
+                font-size: 16px;
+            }
+            
+            .option {
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>اختبار تفاعلي: مظاهر الحضارة اليونانية في الأردن</h1>
+            <div class="subtitle">الدرس الرابع - تاريخ الأردن</div>
+        </header>
+        
+        <div class="instructions">
+            <p>اختر الإجابة الصحيحة لكل سؤال. ستظهر الإجابة الصحيحة فورًا بعد اختيارك. حاول الحصول على أعلى درجة!</p>
+        </div>
+        
+        <div class="stats">
+            <div>الإجابات الصحيحة: <span id="correct-count">0</span> من 37</div>
+            <div>النسبة المئوية: <span id="percentage">0%</span></div>
+        </div>
+        
+        <div class="question-container" id="questions-container">
+            <!-- سيتم إضافة الأسئلة هنا ديناميكيًا -->
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <h2>أحسنت! لقد أكملت الاختبار</h2>
+            <div class="score" id="final-score">0%</div>
+            <div class="score-text" id="score-text"></div>
+            <button class="restart-btn" onclick="restartQuiz()">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الأسئلة والإجابات الصحيحة
+        const questions = [
+            {
+                question: "خضع الأردن لسيطرة اليونان بعد احتلال قوات الإسكندر المقدوني لمصر وبلاد الشام في عام:",
+                options: [
+                    "64 ق.م",
+                    "323 ق.م", 
+                    "332 ق.م",
+                    "334 ق.م"
+                ],
+                correctAnswer: 2,
+                explanation: "خضع الأردن لسيطرة اليونان بعد احتلال قوات الإسكندر المقدوني لمصر وبلاد الشام في عام 332 ق.م."
+            },
+            {
+                question: "تلقى الإسكندر المقدوني تعليمه على يد الفيلسوف:",
+                options: [
+                    "أرسطو",
+                    "أفلاطون",
+                    "جالينوس",
+                    "سقراط"
+                ],
+                correctAnswer: 0,
+                explanation: "تلقى الإسكندر المقدوني تعليمه على يد الفيلسوف أرسطو."
+            },
+            {
+                question: "الملك النبطي الذي استغل الصراع الدائر بين البطالمة والسلوقيين ووسع حدود مملكته:",
+                options: [
+                    "عبادة الأول",
+                    "الحارث الثالث",
+                    "مالك الثاني",
+                    "رب إيل الثاني"
+                ],
+                correctAnswer: 1,
+                explanation: "الملك النبطي الحارث الثالث استغل الصراع الدائر بين البطالمة والسلوقيين ووسع حدود مملكته."
+            },
+            {
+                question: "بعد وفاة الإسكندر الأكبر، أصبحت مصر وجزء من بلاد الشام من نصيب القائد:",
+                options: [
+                    "بطليموس",
+                    "سلوقس",
+                    "أنتيغونوس",
+                    "فيليب الثاني"
+                ],
+                correctAnswer: 0,
+                explanation: "بعد وفاة الإسكندر الأكبر، أصبحت مصر وجزء من بلاد الشام من نصيب القائد بطليموس."
+            },
+            {
+                question: "أحد المدن الآتية ليست من المدن العديدة التي شيدها اليونانيون في الأردن على الطراز اليوناني، ما عدا:",
+                options: [
+                    "حسبان",
+                    "جراسا (جرش)",
+                    "أم الرصاص",
+                    "الحميمة"
+                ],
+                correctAnswer: 3,
+                explanation: "الحميمة ليست من المدن التي شيدها اليونانيون في الأردن على الطراز اليوناني."
+            },
+            {
+                question: "أحد الآتية صحيحة فيما يتعلق بقصر عراق الأمير (قصر العبد):",
+                options: [
+                    "كان مركزاً رئيسياً على الطرق التجارية النبطية",
+                    "بني من حجارة ضخمة نقش على بعضها أشكال أسود وحيوانات أخرى",
+                    "يقع إلى الشرق من مدينة المفرق",
+                    "نظام بناء سقوف المباني بألواح من البازلت يرص بعضها فوق بعض وتحملها العقود"
+                ],
+                correctAnswer: 1,
+                explanation: "قصر عراق الأمير (قصر العبد) بني من حجارة ضخمة نقش على بعضها أشكال أسود وحيوانات أخرى."
+            },
+            {
+                question: "العنصر المعماري اليوناني الذي ظهر في العديد من المواقع الأردنية، والذي يُبنى رأس العمود فيه على شكل زخارف نباتية:",
+                options: [
+                    "الأعمدة",
+                    "التناظر",
+                    "التاج الكورنثي",
+                    "الواجهات"
+                ],
+                correctAnswer: 2,
+                explanation: "التاج الكورنثي هو العنصر المعماري اليوناني الذي ظهر في العديد من المواقع الأردنية ويتميز بزخارف نباتية."
+            },
+            {
+                question: "لغة التخاطب بين الناس في بلاد الشام بعد دخول اليونانيين إليها:",
+                options: [
+                    "النبطية",
+                    "اليونانية",
+                    "الآرامية",
+                    "اللاتينية"
+                ],
+                correctAnswer: 2,
+                explanation: "اللغة الآرامية استمرت لغة التخاطب بين الناس في بلاد الشام بعد دخول اليونانيين إليها."
+            },
+            {
+                question: "كبير آلهة اليونانيين:",
+                options: [
+                    "جوبيتر",
+                    "أفروديت",
+                    "زيوس",
+                    "آرتيمس"
+                ],
+                correctAnswer: 2,
+                explanation: "زيوس هو كبير آلهة اليونانيين."
+            },
+            {
+                question: "الإله الذي اكتشف في عام 2016 م، في مدينة جرش:",
+                options: [
+                    "بانوس",
+                    "أفروديت",
+                    "زيوس",
+                    "آرتيمس"
+                ],
+                correctAnswer: 1,
+                explanation: "تم اكتشاف تمثال للإلهة أفروديت في مدينة جرش عام 2016 م."
+            },
+            {
+                question: "بينما كان الصراع محتدماً بين خلفاء الإسكندر، ظهرت قوة جديدة في جنوب أوروبا هي قوة:",
+                options: [
+                    "روما",
+                    "مقدونيا",
+                    "قرطاج",
+                    "فارس"
+                ],
+                correctAnswer: 0,
+                explanation: "ظهرت قوة روما الجديدة في جنوب أوروبا أثناء الصراع بين خلفاء الإسكندر."
+            },
+            {
+                question: "ولد الإسكندر الأكبر في عام:",
+                options: [
+                    "332 ق.م",
+                    "356 ق.م",
+                    "323 ق.م",
+                    "300 ق.م"
+                ],
+                correctAnswer: 1,
+                explanation: "ولد الإسكندر الأكبر في عام 356 ق.م."
+            },
+            {
+                question: "تولى الإسكندر الأكبر الحكم بعد والده الملك:",
+                options: [
+                    "فيليب الأول",
+                    "فيليب الثاني",
+                    "بطليموس الأول",
+                    "سلوقس الأول"
+                ],
+                correctAnswer: 1,
+                explanation: "تولى الإسكندر الأكبر الحكم بعد والده الملك فيليب الثاني."
+            },
+            {
+                question: "بعد وفاة الإسكندر الأكبر قُسمت الإمبراطورية بين:",
+                options: [
+                    "كبار قادة جيشه",
+                    "أولاده",
+                    "ممالك المنطقة",
+                    "الفلاسفة"
+                ],
+                correctAnswer: 0,
+                explanation: "بعد وفاة الإسكندر الأكبر قُسمت الإمبراطورية بين كبار قادة جيشه (الخلفاء)."
+            },
+            {
+                question: "بعد وفاة الإسكندر الأكبر، أصبحت فارس والعراق وبقية بلاد الشام من نصيب القائد:",
+                options: [
+                    "بطليموس",
+                    "سلوقس",
+                    "أنتيغونوس",
+                    "فيليب الثاني"
+                ],
+                correctAnswer: 1,
+                explanation: "بعد وفاة الإسكندر الأكبر، أصبحت فارس والعراق وبقية بلاد الشام من نصيب القائد سلوقس."
+            },
+            {
+                question: "أحد المدن الآتية من المدن العديدة التي شيدها اليونانيون في الأردن على الطراز اليوناني:",
+                options: [
+                    "أم الجمال",
+                    "حسبان",
+                    "أم الرصاص",
+                    "الحميمة"
+                ],
+                correctAnswer: 0,
+                explanation: "أم الجمال من المدن التي شيدها اليونانيون في الأردن على الطراز اليوناني."
+            },
+            {
+                question: "يقع قصر عراق الأمير في:",
+                options: [
+                    "المفرق",
+                    "وادي الموجب",
+                    "وادي السير",
+                    "عجلون"
+                ],
+                correctAnswer: 2,
+                explanation: "يقع قصر عراق الأمير في وادي السير."
+            },
+            {
+                question: "العنصر المعماري اليوناني الذي ظهر في العديد من المواقع الأردنية:",
+                options: [
+                    "الأسواق",
+                    "المدرجات",
+                    "الشوارع المعبدة والمعابد والحمامات",
+                    "التاج الكورنثي"
+                ],
+                correctAnswer: 3,
+                explanation: "التاج الكورنثي هو العنصر المعماري اليوناني الذي ظهر في العديد من المواقع الأردنية."
+            },
+            {
+                question: "كل الآلهة الآتية من الآلهة التي عبدها اليونانيون، ما عدا:",
+                options: [
+                    "جوبيتر",
+                    "أفروديت",
+                    "زيوس",
+                    "آرتيمس"
+                ],
+                correctAnswer: 0,
+                explanation: "جوبيتر هو إله روماني، وليس يونانياً. زيوس هو نظيره اليوناني."
+            },
+            {
+                question: "الملك الذي وحَّد المدن اليونانية جميعها تحت قيادته، ووسع دولته وكون إمبراطورية مترامية الأطراف:",
+                options: [
+                    "بطليموس",
+                    "أنتيغونوس الأول",
+                    "الإسكندر المقدوني",
+                    "سلوقس الأول"
+                ],
+                correctAnswer: 2,
+                explanation: "الإسكندر المقدوني هو الذي وحَّد المدن اليونانية جميعها تحت قيادته، ووسع دولته وكون إمبراطورية مترامية الأطراف."
+            },
+            {
+                question: "بعد وفاة الإسكندر الأكبر، أصبحت أجزاء من أسيا الصغرى من نصيب القائد:",
+                options: [
+                    "بطليموس",
+                    "سلوقس",
+                    "فيليب الثاني",
+                    "أنتيغونوس"
+                ],
+                correctAnswer: 3,
+                explanation: "بعد وفاة الإسكندر الأكبر، أصبحت أجزاء من أسيا الصغرى من نصيب القائد أنتيغونوس."
+            },
+            {
+                question: "عاصمة الدولة السلوقية:",
+                options: [
+                    "تدمر",
+                    "ربة عمون",
+                    "الإسكندرية",
+                    "أنطاكية"
+                ],
+                correctAnswer: 3,
+                explanation: "أنطاكية كانت عاصمة الدولة السلوقية."
+            },
+            {
+                question: "بسبب الحروب والكوارث الطبيعية، لم يبق من آثار الفترة اليونانية في الأردن إلا:",
+                options: [
+                    "قصر عراق الأمير",
+                    "جدارا (أم قيس)",
+                    "جراسا (جرش)",
+                    "بيلا (طبقة فحل)"
+                ],
+                correctAnswer: 3,
+                explanation: "بسبب الحروب والكوارث الطبيعية، لم يبق من آثار الفترة اليونانية في الأردن إلا بيلا (طبقة فحل)."
+            },
+            {
+                question: "تقع مدينة كورنث في:",
+                options: [
+                    "ذيبان",
+                    "اليونان",
+                    "تركيا",
+                    "إيطاليا"
+                ],
+                correctAnswer: 1,
+                explanation: "تقع مدينة كورنث في اليونان."
+            },
+            {
+                question: "اللغة التي أصبحت اللغة الرسمية في بلاد الشام عند دخول اليونانيين إليها:",
+                options: [
+                    "النبطية",
+                    "اليونانية",
+                    "الآرامية",
+                    "اللاتينية"
+                ],
+                correctAnswer: 1,
+                explanation: "أصبحت اللغة اليونانية اللغة الرسمية في بلاد الشام عند دخول اليونانيين إليها."
+            },
+            {
+                question: "إله السماء والرعد عند اليونانيين:",
+                options: [
+                    "جوبيتر",
+                    "أفروديت",
+                    "زيوس",
+                    "آرتيمس"
+                ],
+                correctAnswer: 2,
+                explanation: "زيوس هو إله السماء والرعد عند اليونانيين."
+            },
+            {
+                question: "إلهة الحب والجمال عند اليونانيين:",
+                options: [
+                    "بانوس",
+                    "أفروديت",
+                    "زيوس",
+                    "آرتيمس"
+                ],
+                correctAnswer: 1,
+                explanation: "أفروديت هي إلهة الحب والجمال عند اليونانيين."
+            },
+            {
+                question: "الحضارة التي تعد تمازج وتفاعل الحضارة اليونانية مع حضارات الشرق القديمة، وبخاصة حضارات بلاد الشام:",
+                options: [
+                    "الهلنستية",
+                    "النبطية",
+                    "الساسانية",
+                    "الرومانية"
+                ],
+                correctAnswer: 0,
+                explanation: "الحضارة الهلنستية هي تمازج وتفاعل الحضارة اليونانية مع حضارات الشرق القديمة."
+            },
+            {
+                question: "بينما كان الصراع محتدماً بين خلفاء الإسكندر، ظهرت قوة جديدة في جنوب أوروبا تمكنت من توحيد إيطاليا، والتوسع شرقاً لاحتلال اليونان وشواطئ الشرقية والجنوبية للبحر المتوسط، وهي قوة:",
+                options: [
+                    "قوة أثينا",
+                    "قوة الترك",
+                    "قوة روما",
+                    "قوة قرطاج"
+                ],
+                correctAnswer: 2,
+                explanation: "قوة روما هي التي ظهرت في جنوب أوروبا وتوسعت شرقاً."
+            },
+            {
+                question: "الملك الذي وحَّد المدن اليونانية جميعها تحت قيادته، واهتم بالجيش وزوده بالأسلحة:",
+                options: [
+                    "بطليموس",
+                    "سلوقس",
+                    "أنتيغونوس",
+                    "فيليب الثاني"
+                ],
+                correctAnswer: 3,
+                explanation: "الملك فيليب الثاني هو الذي وحَّد المدن اليونانية جميعها تحت قيادته، واهتم بالجيش وزوده بالأسلحة."
+            },
+            {
+                question: "بينما كان الصراع محتدماً بين خلفاء الإسكندر، ظهرت قوة جديدة في جنوب أوروبا هي قوة:",
+                options: [
+                    "روما",
+                    "روسيا",
+                    "إيطاليا",
+                    "ألمانيا"
+                ],
+                correctAnswer: 0,
+                explanation: "ظهرت قوة روما الجديدة في جنوب أوروبا أثناء الصراع بين خلفاء الإسكندر."
+            },
+            {
+                question: "تعرضت مملكة الأنباط لـ:",
+                options: [
+                    "حملة عسكرية يونانية ناجحة",
+                    "حملة عسكرية يونانية فاشلة",
+                    "حملتين عسكريتين ناجحتين",
+                    "حملتين عسكريتين فاشلتين"
+                ],
+                correctAnswer: 1,
+                explanation: "تعرضت مملكة الأنباط لحملة عسكرية يونانية فاشلة."
+            },
+            {
+                question: "جميع الآتية من المدن التي شيدها اليونانيون في الأردن، ما عدا:",
+                options: [
+                    "جدارا",
+                    "بيلا",
+                    "ربة عمون",
+                    "جراسا"
+                ],
+                correctAnswer: 2,
+                explanation: "ربة عمون (عمان الحالية) ليست من المدن التي شيدها اليونانيون في الأردن."
+            },
+            {
+                question: "يُسمى قصر عراق الأمير بـ:",
+                options: [
+                    "قصر الجمال",
+                    "قصر العبد",
+                    "قصر الملك",
+                    "قصر الحاكم"
+                ],
+                correctAnswer: 1,
+                explanation: "يُسمى قصر عراق الأمير بـ 'قصر العبد'."
+            },
+            {
+                question: "يقع موقع قصر عراق الأمير:",
+                options: [
+                    "غرب المفرق",
+                    "غرب الطفيلة",
+                    "غرب عمان",
+                    "غرب إربد"
+                ],
+                correctAnswer: 0,
+                explanation: "يقع موقع قصر عراق الأمير غرب المفرق."
+            },
+            {
+                question: "تأثرت العملة النبطية بالعملة:",
+                options: [
+                    "الآرامية",
+                    "المؤابية",
+                    "اليونانية",
+                    "الرومانية"
+                ],
+                correctAnswer: 2,
+                explanation: "تأثرت العملة النبطية بالعملة اليونانية."
+            },
+            {
+                question: "استغل الملك الحارث الثالث الصراع الدائر بين البطالمة والسلوقيين ووسع حدود مملكته حتى وصلت:",
+                options: [
+                    "دمشق",
+                    "عمان",
+                    "بغداد",
+                    "اليونان"
+                ],
+                correctAnswer: 0,
+                explanation: "استغل الملك الحارث الثالث الصراع الدائر بين البطالمة والسلوقيين ووسع حدود مملكته حتى وصلت دمشق."
+            }
+        ];
+
+        // متغيرات التتبع
+        let userAnswers = new Array(questions.length).fill(null);
+        let totalCorrect = 0;
+        let quizCompleted = false;
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            updateStats();
+        });
+
+        // عرض الأسئلة
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = 'question-box';
+                questionBox.id = `question-${index}`;
+                
+                // تحديد إذا كان السؤال قد تمت الإجابة عليه بشكل صحيح
+                const isAnswered = userAnswers[index] !== null;
+                const isCorrect = isAnswered && userAnswers[index] === q.correctAnswer;
+                
+                if (isAnswered) {
+                    questionBox.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+                
+                let optionsHTML = '';
+                const optionLetters = ['أ', 'ب', 'ج', 'د'];
+                
+                q.options.forEach((option, optIndex) => {
+                    let optionClass = 'option';
+                    
+                    if (userAnswers[index] === optIndex) {
+                        optionClass += ' selected';
+                        
+                        // إذا تمت الإجابة على السؤال، عرض الإجابة الصحيحة والخاطئة
+                        if (isAnswered) {
+                            if (optIndex === q.correctAnswer) {
+                                optionClass += ' correct-answer';
+                            } else {
+                                optionClass += ' incorrect-answer';
+                            }
+                        }
+                    } 
+                    // إذا تمت الإجابة على السؤال ولكن هذه ليست الإجابة المختارة، 
+                    // ولا تظهر الإجابة الصحيحة إلا إذا كانت هذه هي الإجابة الصحيحة
+                    else if (isAnswered && optIndex === q.correctAnswer) {
+                        optionClass += ' correct-answer';
+                    }
+                    
+                    optionsHTML += `
+                        <div class="${optionClass}" onclick="selectAnswer(${index}, ${optIndex})">
+                            <span class="option-text">${option}</span>
+                            <span class="option-letter">${optionLetters[optIndex]}</span>
+                        </div>
+                    `;
+                });
+                
+                // إظهار التغذية الراجعة فوراً بعد الإجابة
+                let feedbackHTML = '';
+                if (isAnswered) {
+                    feedbackHTML = `
+                        <div class="feedback ${isCorrect ? 'correct-feedback' : 'incorrect-feedback'}">
+                            ${isCorrect ? '✓ إجابة صحيحة!' : '✗ إجابة خاطئة!'} ${q.explanation}
+                        </div>
+                    `;
+                }
+                
+                questionBox.innerHTML = `
+                    <div class="question-number">${index + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-container">
+                        ${optionsHTML}
+                    </div>
+                    ${feedbackHTML}
+                `;
+                
+                container.appendChild(questionBox);
+            });
+        }
+
+        // اختيار إجابة
+        function selectAnswer(questionIndex, optionIndex) {
+            if (userAnswers[questionIndex] !== null) return; // لا تسمح بتغيير الإجابة بعد الاختيار
+            
+            userAnswers[questionIndex] = optionIndex;
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            // إعادة عرض الأسئلة مع التغذية الراجعة
+            renderQuestions();
+            
+            // التحقق من اكتمال الاختبار
+            checkQuizCompletion();
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            totalCorrect = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer !== null && answer === questions[index].correctAnswer) {
+                    totalCorrect++;
+                }
+            });
+            
+            const percentage = Math.round((totalCorrect / questions.length) * 100);
+            
+            document.getElementById('correct-count').textContent = totalCorrect;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+        }
+
+        // التحقق من اكتمال الاختبار
+        function checkQuizCompletion() {
+            const allAnswered = userAnswers.every(answer => answer !== null);
+            
+            if (allAnswered && !quizCompleted) {
+                quizCompleted = true;
+                setTimeout(() => {
+                    showResults();
+                }, 1000); // تأخير بسيط لعرض النتائج
+            }
+        }
+
+        // عرض النتائج
+        function showResults() {
+            // حساب النتيجة النهائية
+            const percentage = Math.round((totalCorrect / questions.length) * 100);
+            let scoreText = '';
+            
+            if (percentage >= 90) {
+                scoreText = "ممتاز! لديك معرفة ممتازة بمظاهر الحضارة اليونانية في الأردن.";
+            } else if (percentage >= 70) {
+                scoreText = "جيد جداً! لديك فهم جيد للحضارة اليونانية في الأردن.";
+            } else if (percentage >= 50) {
+                scoreText = "مقبول. يمكنك تحسين معرفتك بالحضارة اليونانية في الأردن.";
+            } else {
+                scoreText = "يحتاج إلى تحسين. راجع الدرس مرة أخرى وحاول تحسين معرفتك.";
+            }
+            
+            // عرض شاشة النتائج
+            document.getElementById('final-score').textContent = `${percentage}%`;
+            document.getElementById('score-text').textContent = scoreText;
+            document.getElementById('result-container').style.display = 'block';
+            
+            // التمرير إلى النتائج
+            setTimeout(() => {
+                document.getElementById('result-container').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+
+        // إعادة الاختبار
+        function restartQuiz() {
+            userAnswers = new Array(questions.length).fill(null);
+            totalCorrect = 0;
+            quizCompleted = false;
+            
+            document.getElementById('result-container').style.display = 'none';
+            renderQuestions();
+            updateStats();
+            
+            // العودة إلى الأعلى
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
